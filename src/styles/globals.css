@@ -1,0 +1,244 @@
+:root{
+  --ink:#111;
+  --muted:#666;
+  --accent:#4C3DB2; /* фиолетовый из макета */
+  --bg:#f9f9f9;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:'Montserrat',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+}
+
+/* HEADER */
+.header{
+  position:sticky; top:0; z-index:50;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:20px 60px; background:#fff;
+  box-shadow:0 2px 5px rgba(0,0,0,.05);
+}
+.logo{font-weight:700; font-size:20px}
+.nav a{
+  margin:0 18px; text-decoration:none;
+  color:var(--ink); font-weight:600; font-size:14px; text-transform:uppercase;
+}
+.header-buttons{display:flex; align-items:center; gap:18px}
+.btn-icon{background:none;border:0;cursor:pointer;font-size:18px;position:relative}
+.badge{
+  position:absolute; top:-6px; right:-10px;
+  background:#ff3b30; color:#fff; font-size:10px; padding:2px 6px; border-radius:999px;
+  display:none;
+}
+
+/* HERO + SLIDER */
+.hero{position:relative; margin:28px 60px 48px}
+.slider-container{position:relative; overflow:hidden; border-radius:8px}
+.slider{position:relative}
+.slide{display:none; height:460px}
+.slide.active{display:block}
+.slide img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.arrow{
+  position:absolute; top:50%; transform:translateY(-50%);
+  background:rgba(255,255,255,.85); border:0; cursor:pointer; padding:10px 12px; font-size:18px;
+  border-radius:6px;
+}
+.arrow.prev{left:14px} .arrow.next{right:14px}
+.dots{position:absolute; bottom:12px; left:50%; transform:translateX(-50%); display:flex; gap:8px}
+.dots span{width:8px;height:8px;border-radius:50%; background:#d0cfe7; cursor:pointer}
+.dots span.active{background:var(--accent)}
+/* промо-блоки справа */
+.promo{
+  position:absolute; right:-10px; width:170px; padding:22px 18px;
+  color:#fff; font-weight:700; text-transform:uppercase; text-decoration:none;
+  border-radius:8px;
+}
+.promo.purple{top:40px;background:#6c63ff}
+.promo.pink{bottom:40px;background:#ff5bb0}
+
+/* CONTENT */
+.content{display:flex; gap:40px; padding:0 60px 60px}
+
+/* SIDEBAR */
+.categories{width:240px}
+.categories ul{margin:0;padding:0;list-style:none}
+.categories li{
+  padding:8px 0; color:#777; font-size:14px; cursor:pointer;
+}
+.categories li.active{color:var(--ink); font-weight:700}
+.categories li:hover{color:var(--ink)}
+
+/* BOOK GRID */
+.books-container{flex:1}
+.books-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:40px 30px;
+}
+
+/* BOOK CARD (вертикальная, как в макете) */
+.book-card{
+  background:#fff; border-radius:8px; padding:16px; box-shadow:0 12px 28px rgba(0,0,0,.06);
+  display:flex; flex-direction:column;
+}
+.book-card img{
+  width:100%; height:auto; object-fit:cover; border-radius:6px;
+  margin-bottom:16px; box-shadow:0 18px 40px rgba(0,0,0,.08);
+}
+
+.book-info{display:flex;flex-direction:column;gap:8px}
+.book-info .authors{margin:0;color:#8692a6;font-weight:400;font-size:12px}
+.book-info .title{margin:0;font-weight:700;font-size:16px;color:#1d2330}
+.book-info .rating{display:flex;align-items:center;gap:8px;color:#ffb400;font-size:14px}
+.book-info .rating .reviews{color:#9aa3b2;font-size:12px}
+.book-info .description{
+  margin:0;color:#5a667a;font-size:13px; line-height:1.45;
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+}
+.book-info .price{font-weight:700;font-size:16px;color:#1d2330;margin-top:6px}
+
+/* BUTTONS */
+.buy-btn{
+  margin-top:12px; height:40px; width:140px; border-radius:6px;
+  background:#fff; color:var(--accent); border:1px solid var(--accent);
+  font-weight:700; font-size:13px; text-transform:uppercase;
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+}
+.buy-btn:hover{background:var(--accent); color:#fff}
+.load-more{
+  margin:40px auto 0; height:45px; width:180px;
+  background:#fff; color:var(--accent); border:1px solid var(--accent);
+  font-weight:700; text-transform:uppercase; cursor:pointer; border-radius:6px;
+  display:flex; align-items:center; justify-content:center;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1200px){
+  .books-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width: 768px){
+  .content{flex-direction:column; padding:0 20px 40px}
+  .categories{width:100%}
+  .books-grid{grid-template-columns:1fr}
+  .hero{margin:20px}
+  .slide{height:360px}
+}
+.slider-container {
+  position: relative;       /* чтобы позиционировать стрелки и точки */
+  width: 1120px;
+  height: 450px;
+  margin: 116px auto 0;     /* сверху 116px, по центру, вместо left:160px */
+  opacity: 1;
+  overflow: hidden;
+  border-radius: 8px;       /* если нужно скругление */
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1); /* легкая тень */
+}
+
+.slider-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center; /* центрируем по вертикали и горизонтали */
+  border-radius: 16px;
+  display: block;
+}
+
+.categories {
+  background: #EFEEF6;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px; /* расстояние между карточками */
+}
+
+.book-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease;
+}
+
+.book-card:hover {
+  transform: translateY(-5px);
+}
+
+.book-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 15px;
+}
+
+.book-card h4 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 10px 0 5px;
+}
+
+.book-card .authors {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.book-card .description {
+  font-size: 14px;
+  color: #444;
+  line-height: 1.4;
+  margin: 10px 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3; /* не больше 3 строк */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.book-card .price {
+  font-weight: 700;
+  margin: 10px 0;
+}
+
+.book-card .buy-btn {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #4C2CF0;
+  background: transparent;
+  color: #4C2CF0;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-radius: 0; /* без скруглений */
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.book-card .buy-btn:hover {
+  background: #4C2CF0;
+  color: #fff;
+}
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  margin: 5px 0;
+}
+
+.rating .stars {
+  color: #f5a623;
+}
